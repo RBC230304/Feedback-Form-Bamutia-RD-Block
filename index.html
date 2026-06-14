@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Bamutia RD Block Citizen Feedback Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+rgba(0,0,0,.65),
+rgba(0,0,0,.65)
+),
+url('building.jpg');
+
+background-size:cover;
+background-position:center;
+
+min-height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:20px;
+
+}
+
+.admin-btn{
+
+position:fixed;
+
+top:20px;
+right:20px;
+
+padding:12px 20px;
+
+background:
+rgba(255,255,255,.15);
+
+border:1px solid
+rgba(255,255,255,.2);
+
+backdrop-filter:blur(12px);
+
+border-radius:30px;
+
+text-decoration:none;
+
+color:black;
+
+font-weight:bold;
+
+}
+
+.container{
+
+width:100%;
+max-width:550px;
+
+background:
+rgba(255,255,255,.12);
+
+border:
+1px solid rgba(255,255,255,.2);
+
+backdrop-filter:blur(20px);
+
+padding:35px;
+
+border-radius:25px;
+
+color:white;
+
+box-shadow:
+0 8px 30px rgba(0,0,0,.3);
+
+}
+
+.header{
+
+text-align:center;
+
+margin-bottom:20px;
+
+}
+
+.logo{
+
+width:90px;
+
+margin-bottom:10px;
+
+}
+
+.header h1{
+
+font-size:30px;
+
+}
+
+.header p{
+
+margin-top:10px;
+
+opacity:.9;
+
+}
+
+input,
+select,
+textarea{
+
+width:100%;
+
+padding:14px;
+
+margin-top:12px;
+
+border:none;
+
+outline:none;
+
+border-radius:12px;
+
+background:
+rgba(255,255,255,.18);
+
+color:black;
+
+}
+
+textarea{
+
+height:140px;
+
+resize:none;
+
+}
+
+button{
+
+width:100%;
+
+padding:15px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:12px;
+
+cursor:pointer;
+
+font-size:16px;
+
+font-weight:bold;
+
+color:white;
+
+background:
+linear-gradient(
+45deg,
+#0066ff,
+#00c6ff
+);
+
+}
+
+.footer{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:13px;
+
+opacity:.8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="admin.html"
+class="admin-btn">
+
+🔒 Admin Login
+
+</a>
+
+<div class="container">
+
+<div class="header">
+
+<img
+src="logo.png"
+class="logo">
+
+<h1>BAMUTIA RD BLOCK</h1>
+
+<h3>Government of Tripura</h3>
+
+<p>
+Citizen Feedback & Suggestion Portal
+</p>
+
+</div>
+
+<form id="feedbackForm">
+
+<input
+type="text"
+id="name"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+id="mobile"
+placeholder="Mobile Number"
+required>
+
+<input
+type="email"
+id="email"
+placeholder="Email (Optional)">
+
+<select id="category">
+
+<option>Suggestion</option>
+<option>Complaint</option>
+<option>Appreciation</option>
+<option>Service Issue</option>
+
+</select>
+
+<textarea
+id="feedback"
+placeholder="Write Your Feedback"
+required></textarea>
+
+<select id="rating">
+
+<option value="1">⭐ 1</option>
+<option value="2">⭐⭐ 2</option>
+<option value="3">⭐⭐⭐ 3</option>
+<option value="4">⭐⭐⭐⭐ 4</option>
+<option value="5">⭐⭐⭐⭐⭐ 5</option>
+
+</select>
+
+<button type="submit">
+
+Submit Feedback
+
+</button>
+
+</form>
+
+<div class="footer">
+
+© 2026 Bamutia RD Block<br>
+Government of Tripura
+
+</div>
+
+</div>
+
+<script>
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyLhCZwt7kTNWmSW7NGIo0j_Eue6R5RCb_9OcO7ZfosbVJQnZHHcEgBBOBQ1YCPAfEx/exec";
+
+feedbackForm.addEventListener(
+"submit",
+async(e)=>{
+
+e.preventDefault();
+
+let data = {
+  name: document.getElementById("name").value,
+  mobile: document.getElementById("mobile").value,
+  email: document.getElementById("email").value,
+  category: document.getElementById("category").value,
+  feedback: document.getElementById("feedback").value,
+  rating: document.getElementById("rating").value
+};
+
+try{
+
+let response =
+await fetch(
+SCRIPT_URL,
+{
+method:"POST",
+body:JSON.stringify(data)
+}
+);
+
+let result =
+await response.json();
+
+alert(
+"Feedback Submitted Successfully!\n\nFeedback ID: "
++ result.id
+);
+
+feedbackForm.reset();
+
+}catch{
+
+alert(
+"Submission Failed"
+);
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
